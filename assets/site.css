@@ -1,0 +1,80 @@
+/* The page: one dark column, pixel type for names, headings and buttons (Pixelify Sans),
+   monospace for the text (IBM Plex Mono), everything in black and white like the photo.
+   The fonts are served from this site, so the page makes no outside request. */
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../fonts/PixelifySans.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/IBMPlexMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0e0e0e;
+  --fg: #ededea;
+  --mute: #9a9a94;        /* secondary text: about 6.8:1 on the background */
+  --line: #3a3a3a;
+  --font-title: "Pixelify Sans", ui-monospace, monospace;
+  --font-body: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--font-body); }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+.wrap { max-width: 520px; margin: 0 auto; padding: 22px 22px 40px; }
+
+/* Language switch, top right. */
+.lang { text-align: right; font: 12px/1 var(--font-title); letter-spacing: .12em; color: var(--mute); }
+.lang a { padding: 6px 2px; }
+.lang [aria-current] { color: var(--fg); }
+
+/* Header: portrait, name, role, the two icon buttons. */
+header { display: flex; gap: 16px; align-items: flex-end; margin-top: 18px; }
+.stage { position: relative; width: 64px; height: 128px; flex: none; }
+.stage canvas, .stage img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .35s; }
+.stage canvas { image-rendering: pixelated; }
+.stage img { object-fit: cover; opacity: 0; }
+.stage.photo canvas { opacity: 0; }
+.stage.photo img { opacity: 1; }
+h1 { font: 600 26px/1.2 var(--font-title); }
+.role { color: var(--mute); font-size: 12.5px; margin-top: 6px; }
+
+.toys { display: flex; gap: 8px; margin-top: 12px; }
+.toys button {
+  background: none; color: var(--mute); border: 2px solid var(--line);
+  width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; padding: 0;
+}
+.toys button:hover, .toys button[aria-pressed="true"] { color: var(--fg); border-color: var(--fg); }
+.toys svg { width: 18px; height: 18px; shape-rendering: crispEdges; }
+
+.bio { margin-top: 20px; }
+
+/* Contact links as square buttons. */
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.links a { border: 2px solid var(--line); padding: 11px 12px; font: 12.5px/1 var(--font-title); }
+.links a:hover { border-color: var(--fg); }
+.links a.save { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+noscript p { color: var(--mute); font-size: 12.5px; margin-top: 10px; }
+
+/* Sections: headings like a prompt, one line per item. */
+h2 { font: 14px/1.4 var(--font-title); text-transform: uppercase; letter-spacing: .06em; margin: 32px 0 6px; }
+h2::before { content: "> "; color: var(--mute); }
+dt { margin-top: 10px; }
+dt a, p.more a { border-bottom: 2px dotted #666; }
+dd { color: var(--mute); font-size: 12.5px; }
+p.more { margin-top: 8px; }
+
+footer { color: #77776f; font-size: 12px; margin-top: 34px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage canvas, .stage img { transition: none; }
+}
