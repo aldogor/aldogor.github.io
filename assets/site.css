@@ -73,7 +73,6 @@ dt a, p.more a { border-bottom: 2px dotted #666; }
 dd { color: var(--mute); font-size: 12.5px; }
 p.more { margin-top: 8px; }
 
-footer { color: #77776f; font-size: 12px; margin-top: 34px; }
 
 @media (prefers-reduced-motion: reduce) {
   .stage canvas, .stage img { transition: none; }
