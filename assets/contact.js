@@ -55,7 +55,10 @@
       `ORG:${esc(CARD.org)}`,
       `TITLE:${esc(CARD.title[lang] || CARD.title.it)}`,
       `TEL;TYPE=CELL:${esc(details.tel)}`,
-      `EMAIL;TYPE=INTERNET:${esc(details.email)}`,
+      // Personal address: HOME is the standard type for it, and the grouped
+      // X-ABLabel gives Apple's address book the label "personale"/"personal".
+      `item1.EMAIL;TYPE=INTERNET,HOME:${esc(details.email)}`,
+      `item1.X-ABLabel:${lang === "en" ? "personal" : "personale"}`,
       ...CARD.urls.map((u) => `URL:${u}`),
       "END:VCARD"
     ];
