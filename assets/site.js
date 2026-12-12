@@ -97,7 +97,16 @@
   // in the address picks the others for the test.
   document.getElementById("link-vcard").addEventListener("click", async (event) => {
     event.preventDefault();
-    const text = Contact.vcard(Contact.decode(CONTACT_DATA), lang);
+    // The photo for the address book is fetched from the site and turned into base64;
+    // if that fails, the card goes without it.
+    let photo = null;
+    try {
+      const bytes = new Uint8Array(await (await fetch(event.currentTarget.dataset.photo)).arrayBuffer());
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      photo = btoa(bin);
+    } catch (e) { photo = null; }
+    const text = Contact.vcard(Contact.decode(CONTACT_DATA), lang, photo);
     const method = new URLSearchParams(window.location.search).get("vcf") || "blob";
 
     if (method === "share" && navigator.canShare) {

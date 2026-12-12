@@ -36,7 +36,7 @@
   const CARD = {
     given: "Aldo",
     family: "Gorga",
-    org: "ASL TO3",
+    org: ["ASL TO3", "Distretto Val Susa - Val Sangone"],   // body, then unit
     title: {
       it: "Medico specialista in sanità pubblica",
       en: "Public health medicine specialist"
@@ -46,14 +46,23 @@
 
   // Builds the vCard text: N and FN both present (some address books need N),
   // UTF-8, every line ended by CRLF as the standard requires.
-  function vcard(details, lang) {
+  // Folds a long line as vCard requires: at most 75 characters per physical line,
+  // each continuation starting with a space.
+  function fold(line) {
+    const parts = [];
+    for (let i = 0; i < line.length; i += 74) parts.push(line.slice(i, i + 74));
+    return parts.join("\r\n ");
+  }
+
+  // photoBase64, optional, is a JPEG in base64; the page passes img/contact.jpg.
+  function vcard(details, lang, photoBase64) {
     const emailLabel = lang === "en" ? "personal" : "personale";
     const lines = [
       "BEGIN:VCARD",
       "VERSION:3.0",
       `N:${esc(CARD.family)};${esc(CARD.given)};;;`,
       `FN:${esc(CARD.given)} ${esc(CARD.family)}`,
-      `ORG:${esc(CARD.org)}`,
+      `ORG:${CARD.org.map(esc).join(";")}`,
       `TITLE:${esc(CARD.title[lang] || CARD.title.it)}`,
       `TEL;TYPE=CELL:${esc(details.tel)}`,
       // Personal address, labelled "personale" ("personal" in English) and nothing else:
@@ -62,6 +71,7 @@
       `item1.EMAIL;TYPE=X-${emailLabel}:${esc(details.email)}`,
       `item1.X-ABLabel:${emailLabel}`,
       ...CARD.urls.map((u) => `URL:${u}`),
+      ...(photoBase64 ? [fold(`PHOTO;ENCODING=b;TYPE=JPEG:${photoBase64}`)] : []),
       "END:VCARD"
     ];
     return lines.join("\r\n") + "\r\n";

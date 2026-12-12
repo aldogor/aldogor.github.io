@@ -47,6 +47,15 @@ test("the vCard title follows the page language", () => {
   assert.match(card, /\r\nitem1\.EMAIL;TYPE=X-personal:a@example\.org\r\nitem1\.X-ABLabel:personal\r\n/);
 });
 
+test("the vCard carries the district as unit and folds the photo into short lines", () => {
+  const photo = "A".repeat(500);
+  const card = Contact.vcard({ email: "a@example.org", tel: "+390000000000" }, "it", photo);
+  assert.match(card, /\r\nORG:ASL TO3;Distretto Val Susa - Val Sangone\r\n/);
+  assert.match(card, /\r\nPHOTO;ENCODING=b;TYPE=JPEG:A+\r\n A+/);
+  for (const line of card.split("\r\n")) assert.ok(line.length <= 75, `line of ${line.length}`);
+  assert.equal(card.replace(/\r\n /g, "").includes("A".repeat(500)), true, "unfolded photo is whole");
+});
+
 // --- Privacy ------------------------------------------------------------------
 
 // Every text file of the repository, except git's own folder and the fonts.
