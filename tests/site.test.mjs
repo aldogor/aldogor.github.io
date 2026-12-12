@@ -35,7 +35,8 @@ test("the vCard has N and FN, the details, and CRLF line ends only", () => {
   assert.match(card, /\r\nN:Gorga;Aldo;;;\r\n/);
   assert.match(card, /\r\nFN:Aldo Gorga\r\n/);
   assert.match(card, /\r\nTEL;TYPE=CELL:\+390000000000\r\n/);
-  assert.match(card, /\r\nitem1\.EMAIL;TYPE=INTERNET,HOME:a@example\.org\r\nitem1\.X-ABLabel:personale\r\n/);
+  assert.match(card, /\r\nitem1\.EMAIL;TYPE=X-personale:a@example\.org\r\nitem1\.X-ABLabel:personale\r\n/);
+  assert.equal(card.includes("INTERNET"), false, "INTERNET type is left");
   assert.match(card, /\r\nTITLE:Medico specialista in sanità pubblica\r\n/);
   assert.equal(card.replace(/\r\n/g, "").includes("\n"), false, "a bare LF is left");
 });
@@ -43,7 +44,7 @@ test("the vCard has N and FN, the details, and CRLF line ends only", () => {
 test("the vCard title follows the page language", () => {
   const card = Contact.vcard({ email: "a@example.org", tel: "+390000000000" }, "en");
   assert.match(card, /\r\nTITLE:Public health medicine specialist\r\n/);
-  assert.match(card, /\r\nitem1\.X-ABLabel:personal\r\n/);
+  assert.match(card, /\r\nitem1\.EMAIL;TYPE=X-personal:a@example\.org\r\nitem1\.X-ABLabel:personal\r\n/);
 });
 
 // --- Privacy ------------------------------------------------------------------

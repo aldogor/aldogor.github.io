@@ -47,6 +47,7 @@
   // Builds the vCard text: N and FN both present (some address books need N),
   // UTF-8, every line ended by CRLF as the standard requires.
   function vcard(details, lang) {
+    const emailLabel = lang === "en" ? "personal" : "personale";
     const lines = [
       "BEGIN:VCARD",
       "VERSION:3.0",
@@ -55,10 +56,11 @@
       `ORG:${esc(CARD.org)}`,
       `TITLE:${esc(CARD.title[lang] || CARD.title.it)}`,
       `TEL;TYPE=CELL:${esc(details.tel)}`,
-      // Personal address: HOME is the standard type for it, and the grouped
-      // X-ABLabel gives Apple's address book the label "personale"/"personal".
-      `item1.EMAIL;TYPE=INTERNET,HOME:${esc(details.email)}`,
-      `item1.X-ABLabel:${lang === "en" ? "personal" : "personale"}`,
+      // Personal address, labelled "personale" ("personal" in English) and nothing else:
+      // Android reads a type starting with X- as a custom label, Apple reads the
+      // grouped X-ABLabel. No INTERNET type, which some address books show as the label.
+      `item1.EMAIL;TYPE=X-${emailLabel}:${esc(details.email)}`,
+      `item1.X-ABLabel:${emailLabel}`,
       ...CARD.urls.map((u) => `URL:${u}`),
       "END:VCARD"
     ];
