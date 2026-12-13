@@ -6,7 +6,7 @@ The personal page of Aldo Gorga, public health medicine specialist working on di
 - `en/index.html`: the English page.
 - `assets/`: the style sheet and the scripts: `sprite.js` (the pixel-art portrait), `music.js` (the theme, synthesised in the browser), `contact.js` (email link and contact card), `contact-data.js` (the contact details, encoded), `site.js` (wires the page together).
 - `fonts/`: Pixelify Sans and IBM Plex Mono, with their SIL Open Font License texts.
-- `img/`: the photo behind the camera button and the link-preview image.
+- `img/`: the photo behind the camera button (`foto.jpg`), the photo in the contact card (`contact.jpg`) and the link-preview image (`og.png`).
 - `scripts/`: `encode-contact.mjs` writes `assets/contact-data.js`; `make-og.py` draws the link-preview image.
 - `tests/`: the tests, run with `node --test tests/`.
 
