@@ -92,9 +92,7 @@
   });
 
   // --- Save contact ---------------------------------------------------------
-  // Three ways of handing the card to the phone; which one works best is being
-  // tested on real devices. The default is a file download; ?vcf=data or ?vcf=share
-  // in the address picks the others for the test.
+  // The card reaches the phone as a file download, the way tested on iPhone and Android.
   document.getElementById("link-vcard").addEventListener("click", async (event) => {
     event.preventDefault();
     // The photo for the address book is fetched from the site and turned into base64;
@@ -107,19 +105,8 @@
       photo = btoa(bin);
     } catch (e) { photo = null; }
     const text = Contact.vcard(Contact.decode(CONTACT_DATA), lang, photo);
-    const method = new URLSearchParams(window.location.search).get("vcf") || "blob";
 
-    if (method === "share" && navigator.canShare) {
-      const file = new File([text], "aldo-gorga.vcf", { type: "text/vcard" });
-      if (navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file] }); return; } catch (e) { /* falls through to the download */ }
-      }
-    }
-    if (method === "data") {
-      window.location.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(text);
-      return;
-    }
-    // File download. The object URL is revoked a minute later, not at once: Safari
+    // The object URL is revoked a minute later, not at once: Safari
     // fails when it is revoked straight after the click.
     const url = URL.createObjectURL(new Blob([text], { type: "text/vcard;charset=utf-8" }));
     const a = document.createElement("a");
